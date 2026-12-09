@@ -1,0 +1,40 @@
+{
+    "app": {
+        "auto_start": true,
+        "date": "2026-12-09T08:42:32.270593",
+        "files": {
+            "LTE_OnAir-2026-11-09_20_17_32.csv": "0b75ff6e7a71d17358b61097e7e56ca20ccdfd93fe1d2b8862293d9ca8e53fff",
+            "collector.py": "75f778f67379fac7ce4828cb7b7f76111406c9b8c52a097ea21d7b0105022b29",
+            "cp.py": "69ba6f9b3217c2cd8350cc9450239d66212c9866e4b13e4b362449fd93b9a88f",
+            "data/towers_regional.csv": "0b75ff6e7a71d17358b61097e7e56ca20ccdfd93fe1d2b8862293d9ca8e53fff",
+            "index.html": "98abc46024c3a0b12d54557e3dfc3f78011aa937773a747987b160e412eaf8b7",
+            "package.ini": "fc3cc5dda2c87cf5591571c51171939f19403d895a9d46dfeea010396b7df08a",
+            "readme.md": "764e6509da1ddc3cf0e789bc0f81dee59c54ede904262e348ca7b6394a3ff618",
+            "server.py": "1dfcad8a3d595d88eb47cecff127dfade3f3e9f609cc35327bbcb4fb5969aa14",
+            "start.py": "e6b573c549914c7b5c8558b86c012f895b716767bae6ac7912c9774a5e98bc27",
+            "start.sh": "1a7cea33bc18bc99701ad31914f2e4b148e41108b1b1ad7373bc6ac5296fef68",
+            "static/css/style.css": "feb0b4f557bfe22e7ef23887e742933709e710ebc6d9eca0814d62c205434e73",
+            "static/fonts/fontawesome-webfont.woff2": "2adefcbc041e7d18fcf2d417879dc5a09997aa64d675b7a3c4b6ce33da13f3fe",
+            "static/js/app.js": "1ecfb99a43aa6cc4713cf8f1fd8f5ad7e46862ca6e8bfdb66ff3d66402a658be",
+            "static/libs/font-awesome.min.css": "799aeb25cc0373fdee0e1b1db7ad6c2f6a0e058dfadaa3379689f583213190bd",
+            "static/libs/jquery-3.5.1.min.js": "f7f6a5894f1d19ddad6fa392b2ece2c5e578cbf7da4ea805b6885eb6985b6e3d",
+            "tower_finder.py": "53feb79d8d48f5518d764039197bcfa6a42f107448ed6af4e56dd1ccee57e253"
+        },
+        "firmware_major": 7,
+        "firmware_minor": 26,
+        "name": "Mission_Control_v1.1.5",
+        "notes": "Initial release of Mission Control for rapid stationary field deployments.",
+        "reboot": true,
+        "restart": true,
+        "uuid": "1e8a9b24-f7a3-4f9e-9d22-abcdef123456",
+        "vendor": "Ericsson",
+        "version_major": 1,
+        "version_minor": 1,
+        "version_patch": 5
+    },
+    "pmf": {
+        "version_major": 1,
+        "version_minor": 0,
+        "version_patch": 0
+    }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control</title>
+    <!-- Zero-CDN Architecture: All libraries must be hosted locally -->
+    <link rel="stylesheet" href="static/libs/font-awesome.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+    <!-- 1. Collapsible Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle Sidebar">
+                <i class="fa fa-bars"></i>
+            </button>
+            <span class="sidebar-title">Menu</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <button id="btn-help-modal" class="menu-btn">
+                    <i class="fa fa-question-circle"></i>
+                    <span class="menu-text">Documentation</span>
+                </button>
+            </li>
+            <li>
+                <button id="btn-info-modal" class="menu-btn">
+                    <i class="fa fa-info-circle"></i>
+                    <span class="menu-text">Device Info</span>
+                </button>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <span class="menu-text app-version">v1.0.0</span>
+        </div>
+    </nav>
+
+    <!-- 2. Main Content Area -->
+    <main class="main-content" id="main-content">
+
+        <!-- Header Section -->
+        <header class="header-container">
+            <h1 class="header-title">MISSION CONTROL</h1>
+            <div class="header-subtitle">
+                <span>Name: <strong id="device-identity" style="color: #38bdf8;">Loading...</strong></span>
+                <span style="margin: 0 0.5rem; color: #475569;">|</span>
+                <span style="font-size: 0.95rem; color: #94a3b8;">Lat: <strong id="header-latitude" style="color: #cbd5e1;">N/A</strong></span>, 
+                <span style="font-size: 0.95rem; color: #94a3b8;">Lon: <strong id="header-longitude" style="color: #cbd5e1;">N/A</strong></span>
+                <br>
+                <span style="font-size: 0.9rem; color: #94a3b8; font-weight: 400; margin-top: 0.2rem; display: inline-block;">
+                    MAC: <span id="device-mac" style="color: #cbd5e1;">Loading...</span>
+                    | NCM Sync: <strong id="device-sync">Loading...</strong>
+                </span>
+            </div>
+        </header>
+
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- 3x1 Telemetry Dashboard -->
+        <section class="dashboard-grid">
+
+            <!-- Card 1: Carrier & Bands -->
+            <div class="metric-card">
+                <h3><i class="fa fa-signal"></i> Carrier &amp; Bands</h3>
+                <div class="metric-row"><span>Carrier:</span> <strong id="metric-carrier">Scanning...</strong></div>
+                <div class="metric-row"><span>Service:</span> <strong id="metric-service">Searching...</strong></div>
+                <div class="metric-row"><span>LTE Band:</span> <strong id="metric-lte">N/A</strong></div>
+                <div class="metric-row"><span>5G Band:</span> <strong id="metric-5g">N/A</strong></div>
+            </div>
+
+            <!-- Card 2: RF Signal Quality -->
+            <div class="metric-card">
+                <h3><i class="fa fa-bolt"></i> RF Signal Quality</h3>
+                <div class="metric-row"><span>Signal:</span> <strong id="metric-signal">0%</strong></div>
+                <div class="metric-row"><span>RSSI:</span> <strong id="metric-rssi">N/A</strong></div>
+                <div class="metric-row"><span>RSRP:</span> <strong id="metric-rsrp" class="status-badge">N/A</strong></div>
+                <div class="metric-row"><span>RSRP 5G:</span> <strong id="metric-rsrp-5g" class="status-badge">N/A</strong></div>
+                <div class="metric-row"><span>SINR:</span> <strong id="metric-sinr" class="status-badge">N/A</strong></div>
+                <div class="metric-row"><span>SINR 5G:</span> <strong id="metric-sinr-5g" class="status-badge">N/A</strong></div>
+            </div>
+
+            <!-- Card 3: Antenna, Profile & Network -->
+            <div class="metric-card" id="card-antenna-network">
+                <h3><i class="fa fa-network-wired"></i> Antenna &amp; Network</h3>
+                <div class="metric-row"><span>Cell ID:</span> <strong id="metric-cellid">Unknown</strong></div>
+                <div class="metric-row"><span>Tower Bearing:</span> <strong id="metric-tower-bearing">N/A</strong></div>
+                <div class="metric-row"><span>Band Mask:</span> <strong id="metric-band-mask">Checking...</strong></div>
+                <div class="metric-row"><span>DHCP Hostname:</span> <strong id="metric-hostname">None</strong></div>
+                <div class="metric-row"><span>OSPF Neighbors:</span> <strong id="metric-ospf">0</strong></div>
+
+                <!-- Nearest Cell Sites Section -->
+                <div id="card-towers" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #334155;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h3 style="font-size: 0.95rem; margin: 0; border-bottom: none; padding-bottom: 0;"><i class="fa fa-broadcast-tower"></i> Nearest Cell Sites</h3>
+                        <button id="btn-refresh-neighbors" type="button" style="background: transparent; border: 1px solid #334155; color: #94a3b8; border-radius: 4px; padding: 2px 6px; font-size: 0.75rem; cursor: pointer;" title="Scan Live Neighbors">
+                            <i class="fa fa-sync-alt"></i> Scan
+                        </button>
+                    </div>
+                    <div id="tower-table-body">
+                        <div style="text-align: center; padding: 10px; color: #64748b; font-size: 0.85rem;">Awaiting Location Data...</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Deployment Verification Banner -->
+        <div id="verification-banner" class="status-banner pending">
+            DEPLOYMENT VERIFICATION: [PENDING SIGNAL LOCK]
+        </div>
+
+        <!-- System Controls Panel -->
+        <section class="controls-panel">
+
+            <!-- Band Masking Form -->
+            <div class="control-box">
+                <h3>Band Control</h3>
+                
+                <button id="btn-band-mask" class="btn btn-secondary" style="margin-bottom: 1rem;">Update Profile</button>
+
+                <div style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #334155; display: flex; justify-content: space-between;">
+                    <span>Currently Masked:</span> 
+                    <strong id="active-masked-bands" style="color: #38bdf8;">Checking...</strong>
+                </div>
+
+                <div class="form-group">
+                    <select id="band-select" class="dropdown">
+                        <optgroup label="5G NR Bands">
+                            <option value="n77">n77 (3700 MHz C-Band)</option>
+                            <option value="n41">n41 (2500 MHz Mid-Band)</option>
+                            <option value="n78">n78 (3500 MHz C-Band)</option>
+                            <option value="n71">n71 (600 MHz Low-Band)</option>
+                            <option value="n5">n5 (850 MHz)</option>
+                            <option value="n2">n2 (1900 MHz)</option>
+                            <option value="n48">n48 (3550 MHz CBRS)</option>
+                            <option value="n25">n25 (1900 MHz)</option>
+                            <option value="n66">n66 (AWS-3)</option>
+                        </optgroup>
+                        <optgroup label="4G LTE Bands">
+                            <option value="b66">Band 66 (AWS-3)</option>
+                            <option value="b2">Band 2 (1900 MHz)</option>
+                            <option value="b4">Band 4 (AWS-1)</option>
+                            <option value="b5">Band 5 (850 MHz)</option>
+                            <option value="b12">Band 12 (700 MHz)</option>
+                            <option value="b13">Band 13 (700 MHz)</option>
+                            <option value="b14">Band 14 (FirstNet)</option>
+                            <option value="b48">Band 48 (CBRS)</option>
+                            <option value="b71">Band 71 (600 MHz)</option>
+                        </optgroup>
+                    </select>
+                    <label class="radio-inline"><input type="radio" name="mask-action" value="true" checked> Apply Mask</label>
+                    <label class="radio-inline"><input type="radio" name="mask-action" value="false"> Remove Mask</label>
+                </div>
+            </div>
+
+            <!-- SPEEDTEST -->
+            <div class="control-box">
+                <h3>SPEEDTEST</h3>
+                <button id="btn-speed-test" class="btn btn-secondary" style="margin-bottom: 1rem;">Run Throughput Test</button>
+                <div class="diagnostic-results" id="speed-test-results" style="max-height: 140px; overflow-y: auto; text-align: left; padding: 0.5rem; background: #0f172a; border-radius: 4px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 0.4rem;">
+                    <div class="log-placeholder" style="color: #64748b; font-style: italic; font-size: 0.85rem;">No throughput tests recorded.</div>
+                </div>
+            </div>
+
+            <!-- Ping Utility Control Box -->
+            <div class="control-box">
+                <h3>Ping Utility</h3>
+                <button id="btn-custom-ping" class="btn btn-secondary" style="margin-bottom: 1rem;">Run Ping</button>
+                <div class="form-group" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <div style="flex: 3;">
+                        <label for="ping-ip" style="display: block; margin-bottom: 0.25rem; color: #94a3b8; font-size: 0.85rem;">Target IP Address:</label>
+                        <input type="text" id="ping-ip" class="text-input" 
+                            placeholder="e.g., 8.8.8.8" 
+                            pattern="^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$" 
+                            maxlength="15" 
+                            required 
+                            style="width: 100%; padding: 0.5rem; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 4px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="ping-count" style="display: block; margin-bottom: 0.25rem; color: #94a3b8; font-size: 0.85rem;">Packets:</label>
+                        <input type="number" id="ping-count" class="text-input" 
+                            min="1" max="20" value="4" required
+                            style="width: 100%; padding: 0.5rem; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 4px;">
+                    </div>
+                </div>
+                <div class="diagnostic-results history-log" id="ping-custom-results" style="margin-top: 1rem; max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; padding: 0.5rem; background: #0f172a; border-radius: 4px; border: 1px solid #334155;">
+                    <div class="log-placeholder" style="color: #64748b; font-style: italic;">No ping tests recorded.</div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="control-box danger-zone">
+                <h3>System Action</h3>
+                <button id="btn-reboot" class="btn btn-danger">Reboot Router</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Documentation</h2>
+            <pre id="help-text">Loading documentation...</pre>
+        </div>
+    </div>
+
+    <div id="info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Device Information</h2>
+            <ul id="info-list" class="info-list">
+                <li>Loading...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Local Scripts -->
+    <script src="static/libs/jquery-3.5.1.min.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>
